@@ -1,0 +1,15 @@
+﻿[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+
+[user]
+	name = 钟师傅6124
+	email = 973257389@qq.com
+
+[remote "origin"]
+	url = https://gitee.com/钟师傅6124/Zxcz.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
