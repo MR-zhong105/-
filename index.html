@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>钟传帮 - 电脑技术专家</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:#0a0a0a;color:#e0e0e0;line-height:1.6}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%)}
+.hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.15) 0%,transparent 70%);top:-200px;right:-200px;animation:float 6s ease-in-out infinite}
+.hero::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(120,80,255,.12) 0%,transparent 70%);bottom:-150px;left:-150px;animation:float 8s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.hero-content{position:relative;z-index:1;padding:2rem}
+.avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#7850ff);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:3rem;color:#fff;box-shadow:0 0 40px rgba(0,212,255,.3)}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;background:linear-gradient(90deg,#00d4ff,#7850ff,#00d4ff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite;margin-bottom:.5rem}
+@keyframes shimmer{to{background-position:200% center}}
+.hero .subtitle{font-size:1.2rem;color:#888;margin-bottom:2rem}
+.badge{display:inline-block;padding:.4rem 1rem;border-radius:20px;font-size:.85rem;margin:.25rem;border:1px solid #333;background:rgba(255,255,255,.03)}
+.badge.blue{border-color:rgba(0,212,255,.4);color:#00d4ff}
+.badge.purple{border-color:rgba(120,80,255,.4);color:#a78bfa}
+.badge.green{border-color:rgba(34,197,94,.4);color:#22c55e}
+.section{padding:5rem 2rem;max-width:1100px;margin:auto}
+.section-title{font-size:2rem;font-weight:700;margin-bottom:3rem;text-align:center;position:relative}
+.section-title::after{content:'';display:block;width:60px;height:3px;background:linear-gradient(90deg,#00d4ff,#7850ff);margin:.8rem auto 0;border-radius:2px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.service-card{background:rgba(255,255,255,.03);border:1px solid #222;border-radius:12px;padding:2rem;transition:all .3s ease;position:relative;overflow:hidden}
+.service-card:hover{border-color:#00d4ff;transform:translateY(-4px);box-shadow:0 10px 40px rgba(0,212,255,.1)}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#00d4ff,#7850ff);opacity:0;transition:opacity .3s}
+.service-card:hover::before{opacity:1}
+.service-icon{font-size:2.5rem;margin-bottom:1rem}
+.service-card h3{font-size:1.2rem;margin-bottom:.8rem;color:#fff}
+.service-card p{color:#999;font-size:.95rem}
+.hobbies{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.hobby-tag{padding:1rem 2rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid #222;display:flex;align-items:center;gap:.8rem;transition:all .3s;cursor:default}
+.hobby-tag:hover{border-color:#7850ff;background:rgba(120,80,255,.05)}
+.hobby-icon{font-size:2rem}
+.hobby-tag span{font-size:1.1rem;color:#ccc}
+.contact-section{text-align:center;background:linear-gradient(180deg,transparent,rgba(0,212,255,.03))}
+.contact-btn{display:inline-block;padding:1rem 3rem;border-radius:8px;background:linear-gradient(135deg,#00d4ff,#7850ff);color:#fff;font-size:1.1rem;font-weight:600;text-decoration:none;transition:all .3s;border:none;cursor:pointer}
+.contact-btn:hover{transform:scale(1.05);box-shadow:0 5px 30px rgba(0,212,255,.3)}
+.footer{text-align:center;padding:3rem 1rem;color:#555;font-size:.85rem;border-top:1px solid #1a1a1a}
+.tech-stack{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1rem}
+.tech-item{padding:.3rem .8rem;border-radius:6px;background:rgba(255,255,255,.05);font-size:.85rem;color:#aaa;border:1px solid #222}
+@media(max-width:768px){.section{padding:3rem 1.5rem}.hero h1{font-size:2rem}.services-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="hero-content">
+<div class="avatar">钟</div>
+<h1>钟传帮</h1>
+<p class="subtitle">电脑技术专家 · 大模型部署顾问</p>
+<div style="margin-top:1rem">
+<span class="badge blue">💻 电脑维修</span>
+<span class="badge purple">🤖 大模型配置</span>
+<span class="badge green">🛠️ 软件安装</span>
+<span class="badge blue">🌐 技术支持</span>
+</div>
+</div>
+</div>
+
+<div class="section" id="services">
+<h2 class="section-title">服务项目</h2>
+<div class="services-grid">
+<div class="service-card">
+<div class="service-icon">🔧</div>
+<h3>电脑安装各类软件</h3>
+<p>系统级软件安装与配置，包括开发环境搭建、办公套件、设计工具、编程IDE等，确保软件兼容性与最佳性能。</p>
+<div class="tech-stack">
+<span class="tech-item">VS Code</span>
+<span class="tech-item">PyCharm</span>
+<span class="tech-item">Adobe</span>
+<span class="tech-item">Office</span>
+</div>
+</div>
+<div class="service-card">
+<div class="service-icon">🧠</div>
+<h3>大模型配置与部署</h3>
+<p>本地部署各类AI大模型，包括LLaMA、ChatGLM、Qwen、Stable Diffusion等，提供GPU加速优化、API接口搭建及模型微调指导。</p>
+<div class="tech-stack">
+<span class="tech-item">LLaMA</span>
+<span class="tech-item">Qwen</span>
+<span class="tech-item">SD</span>
+<span class="tech-item">vLLM</span>
+</div>
+</div>
+<div class="service-card">
+<div class="service-icon">⚙️</div>
+<h3>电脑硬件配置与升级</h3>
+<p>根据需求定制电脑配置方案，硬件选购建议、装机调试、散热优化、超频设置，打造高性能工作站或游戏主机。</p>
+<div class="tech-stack">
+<span class="tech-item">DIY装机</span>
+<span class="tech-item">超频</span>
+<span class="tech-item">散热</span>
+<span class="tech-item">服务器</span>
+</div>
+</div>
+<div class="service-card">
+<div class="service-icon">🖥️</div>
+<h3>系统维护与安全</h3>
+<p>操作系统安装与优化、病毒查杀、数据备份恢复、网络配置、远程技术支持，保障电脑稳定高效运行。</p>
+<div class="tech-stack">
+<span class="tech-item">Win/Mac/Linux</span>
+<span class="tech-item">数据安全</span>
+<span class="tech-item">远程协助</span>
+</div>
+</div>
+<div class="service-card">
+<div class="service-icon">📦</div>
+<h3>开发环境搭建</h3>
+<p>Python/Node.js/Java等开发环境配置，Docker容器化部署，Git版本控制，CI/CD流水线搭建，助力高效开发。</p>
+<div class="tech-stack">
+<span class="tech-item">Python</span>
+<span class="tech-item">Docker</span>
+<span class="tech-item">Node.js</span>
+<span class="tech-item">Git</span>
+</div>
+</div>
+<div class="service-card">
+<div class="service-icon">💰</div>
+<h3>按需接单</h3>
+<p>所有技术服务均支持按次计费，价格透明合理。远程或上门服务均可，响应迅速，售后有保障。</p>
+<div class="tech-stack">
+<span class="tech-item">远程支持</span>
+<span class="tech-item">上门安装</span>
+<span class="tech-item">按次付费</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section" id="hobbies">
+<h2 class="section-title">兴趣爱好</h2>
+<div class="hobbies">
+<div class="hobby-tag"><span class="hobby-icon">🖥️</span><span>电脑技术</span></div>
+<div class="hobby-tag"><span class="hobby-icon">✈️</span><span>旅游探索</span></div>
+<div class="hobby-tag"><span class="hobby-icon">🤝</span><span>交友社交</span></div>
+<div class="hobby-tag"><span class="hobby-icon">📷</span><span>摄影记录</span></div>
+<div class="hobby-tag"><span class="hobby-icon">🎮</span><span>游戏体验</span></div>
+<div class="hobby-tag"><span class="hobby-icon">📚</span><span>持续学习</span></div>
+</div>
+</div>
+
+<div class="section contact-section">
+<h2 class="section-title">联系我</h2>
+<p style="color:#888;margin-bottom:2rem;font-size:1.1rem">有电脑技术问题？需要大模型部署帮助？<br>随时联系我，专业服务，靠谱靠谱！</p>
+<button class="contact-btn" >📞 13700944119</button>
+</div>
+
+<div class="footer">
+<p>© 2026 钟传帮 · 技术改变生活</p>
+</div>
+</body>
+</html>
