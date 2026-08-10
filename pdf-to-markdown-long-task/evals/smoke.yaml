@@ -1,0 +1,47 @@
+schema: skill-cli.eval/v1
+name: smoke
+description: Run the committed sample PDF fixture end-to-end and verify the core output contract.
+goal: Ensure the PDF skill still produces Markdown, progress tracking, and passing table validation.
+timeout: 5m
+expected_exit_codes:
+  - 0
+dataset:
+  path: fixtures
+  include:
+    - sample_table.pdf
+command:
+  args:
+    - ${input_dir}
+    - --output-dir
+    - ${output_dir}
+    - --venv-dir
+    - ${venv_dir}
+    - --python
+    - python3
+checks:
+  - id: markdown-created
+    type: file_exists
+    path: ${output_dir}/sample_table.md
+  - id: progress-created
+    type: file_exists
+    path: ${output_dir}/progress.json
+  - id: table-review-created
+    type: file_exists
+    path: ${output_dir}/table_review.json
+  - id: markdown-has-title
+    type: file_contains
+    path: ${output_dir}/sample_table.md
+    contains:
+      - "# sample_table"
+      - "*Source: `sample_table.pdf`*"
+      - "<table"
+  - id: progress-has-completed-file
+    type: json_array_min_items
+    path: ${output_dir}/progress.json
+    pointer: /completed_files
+    min_items: 1
+  - id: table-review-passed
+    type: json_equals
+    path: ${output_dir}/table_review.json
+    pointer: /passed
+    equals: true

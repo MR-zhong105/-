@@ -1,0 +1,53 @@
+schema: skill-cli.contract/v1
+name: pdf-to-markdown-long-task
+description: Batch PDF to Markdown conversion with resumable progress and hard table validation.
+task_type: transform
+entrypoint:
+  kind: python
+  script: scripts/run_pipeline.py
+inputs:
+  - name: input_dir
+    type: directory
+    required: true
+    description: Directory containing PDF inputs.
+  - name: output_dir
+    type: directory
+    description: Directory where Markdown and review artifacts are written.
+  - name: cache_dir
+    type: directory
+    description: Optional content-hash cache directory.
+  - name: venv_dir
+    type: directory
+    description: Python virtualenv used for runtime dependencies.
+outputs:
+  - name: markdown_dir
+    type: directory
+    path: md_out
+    required: true
+    description: Generated Markdown exports.
+  - name: progress_manifest
+    type: json
+    path: progress.json
+    required: true
+    description: Batch progress with completed, failed, and pending files.
+  - name: table_review_manifest
+    type: json
+    path: table_review.json
+    required: true
+    description: Aggregated table validation results.
+invariants:
+  - id: blocking-review-gates-completion
+    severity: error
+    description: Blocking issues in table_review.json must prevent the batch from being treated as complete.
+  - id: resumable-progress-file
+    severity: error
+    description: Re-running the same batch must reuse progress.json and cached artifacts for unchanged PDFs.
+  - id: html-table-preservation
+    severity: error
+    description: Tables must be emitted as HTML <table> blocks so merged-cell structure can be preserved.
+datasets:
+  - id: sample-table
+    path: fixtures
+    include:
+      - sample_table.pdf
+    description: Small committed fixture used for smoke verification.

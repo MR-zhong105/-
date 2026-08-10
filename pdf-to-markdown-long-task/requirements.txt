@@ -1,0 +1,6 @@
+# Core runtime for scripts/
+pymupdf>=1.24.0
+pdfplumber>=0.11.0
+
+# Optional: fixture PDF generation
+reportlab>=4.0.0
